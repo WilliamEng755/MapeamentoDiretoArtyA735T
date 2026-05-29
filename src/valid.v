@@ -13,7 +13,7 @@ output wire dout;
 reg memory [0:linesCache-1];
 
 integer i;
-always @(posedge clk) begin
+always @(posedge clk or posedge reset) begin
   if (reset)
     for (i = 0; i < linesCache; i = i + 1)
       memory[i] <= 0;
